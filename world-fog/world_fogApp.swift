@@ -1,32 +1,20 @@
-//
-//  world_fogApp.swift
-//  world-fog
-//
-//  Created by 费凯旋 on 5/1/26.
-//
-
 import SwiftUI
-import SwiftData
 
 @main
 struct world_fogApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @State private var authViewModel = AuthViewModel()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                if authViewModel.isAuthenticated {
+                    HomeView()
+                } else {
+                    AuthView()
+                }
+            }
+            .environment(authViewModel)
+            .task { await authViewModel.restoreSession() }
         }
-        .modelContainer(sharedModelContainer)
     }
 }
