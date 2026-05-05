@@ -1,6 +1,42 @@
+import MapKit
 import SwiftUI
 
 struct HomeView: View {
+    var body: some View {
+        TabView {
+            MainMapView()
+                .tabItem {
+                    Label("主页", systemImage: "map")
+                }
+
+            SettingsView()
+                .tabItem {
+                    Label("设置", systemImage: "gearshape")
+                }
+        }
+    }
+}
+
+private struct MainMapView: View {
+    @State private var cameraPosition: MapCameraPosition = .region(
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 31.2304, longitude: 121.4737),
+            span: MKCoordinateSpan(latitudeDelta: 0.18, longitudeDelta: 0.18)
+        )
+    )
+
+    var body: some View {
+        NavigationStack {
+            Map(position: $cameraPosition, interactionModes: [.pan, .zoom, .rotate, .pitch])
+                .mapStyle(.standard(elevation: .realistic))
+                .ignoresSafeArea(edges: .top)
+                .navigationTitle("主页")
+                .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
+private struct SettingsView: View {
     @Environment(AuthViewModel.self) private var authViewModel
 
     var body: some View {
@@ -18,7 +54,7 @@ struct HomeView: View {
                     }
                 }
             }
-            .navigationTitle("世界迷雾")
+            .navigationTitle("设置")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("退出登录", role: .destructive) {
