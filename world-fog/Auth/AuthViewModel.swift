@@ -64,7 +64,7 @@ final class AuthViewModel {
         do {
             let beginResponse = try await APIClient.shared.registerBegin(displayName: displayName)
             let challengeData = try PasskeyManager.shared.decodeBase64url(beginResponse.publicKey.challenge)
-            let userIDData = uuidToData(beginResponse.userId)
+            let userIDData = try registrationUserIDData(from: beginResponse)
 
             let registration = try await PasskeyManager.shared.register(
                 challenge: challengeData,
@@ -104,12 +104,11 @@ final class AuthViewModel {
         isAuthenticated = true
     }
 
-    private func uuidToData(_ uuidString: String) -> Data {
-        if let uuid = UUID(uuidString: uuidString) {
-            return withUnsafeBytes(of: uuid.uuid) { Data($0) }
+    private func registrationUserIDData(from beginResponse: RegisterBeginResponse) throws -> Data {
+        if let encodedUserID = beginResponse.publicKey.user?.id {
+            return try PasskeyManager.shared.decodeBase64url(encodedUserID)
         }
-        // Fallback: encode the string itself as UTF-8 data
-        return Data(uuidString.utf8)
+        return Data(beginResponse.userId.utf8)
     }
 
     private func buildLoginCredential(from assertion: ASAuthorizationPlatformPublicKeyCredentialAssertion) -> WebAuthnCredential {

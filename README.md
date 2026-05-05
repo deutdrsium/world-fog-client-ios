@@ -56,7 +56,7 @@ world-fog-client-ios/
     │
     ▼
 POST /api/v1/auth/login/begin
-    │  ← session_id, public_key.challenge（base64url）
+    │  ← session_id, public_key.publicKey.challenge（base64url）
     ▼
 base64url 解码 challenge → Data
     │
@@ -80,9 +80,9 @@ POST /api/v1/auth/login/finish
     │
     ▼
 POST /api/v1/auth/register/begin  { display_name }
-    │  ← session_id, user_id, public_key.challenge
+    │  ← session_id, user_id, public_key.publicKey.challenge, public_key.publicKey.user.id
     ▼
-UUID user_id → 16字节 Data（作为 Passkey userID）
+base64url 解码 publicKey.user.id → Data（作为 Passkey userID）
 base64url 解码 challenge → Data
     │
     ▼

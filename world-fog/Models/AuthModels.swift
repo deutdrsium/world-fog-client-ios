@@ -14,6 +14,20 @@ struct LoginBeginResponse: Decodable {
 
 struct WebAuthnAssertionOptions: Decodable {
     let challenge: String
+
+    enum CodingKeys: String, CodingKey {
+        case challenge
+        case publicKey
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if let nested = try? container.nestedContainer(keyedBy: CodingKeys.self, forKey: .publicKey) {
+            challenge = try nested.decode(String.self, forKey: .challenge)
+        } else {
+            challenge = try container.decode(String.self, forKey: .challenge)
+        }
+    }
 }
 
 struct LoginFinishRequest: Encodable {
@@ -44,6 +58,28 @@ struct RegisterBeginResponse: Decodable {
 
 struct WebAuthnCreationOptions: Decodable {
     let challenge: String
+    let user: WebAuthnUserOptions?
+
+    enum CodingKeys: String, CodingKey {
+        case challenge
+        case user
+        case publicKey
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if let nested = try? container.nestedContainer(keyedBy: CodingKeys.self, forKey: .publicKey) {
+            challenge = try nested.decode(String.self, forKey: .challenge)
+            user = try nested.decodeIfPresent(WebAuthnUserOptions.self, forKey: .user)
+        } else {
+            challenge = try container.decode(String.self, forKey: .challenge)
+            user = try container.decodeIfPresent(WebAuthnUserOptions.self, forKey: .user)
+        }
+    }
+}
+
+struct WebAuthnUserOptions: Decodable {
+    let id: String
 }
 
 struct RegisterFinishRequest: Encodable {
