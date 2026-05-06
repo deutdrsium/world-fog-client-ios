@@ -83,8 +83,11 @@ private struct SettingsView: View {
 
                     LabeledContent("已点亮区块", value: "\(fogTracker.revealedCells.count)")
 
-                    if fogTracker.authorizationStatus == .denied || fogTracker.authorizationStatus == .restricted {
-                        Text("定位权限未开启，无法记录走过的地区。")
+                    if fogTracker.isWatchConnected {
+                        Text("Apple Watch 正在负责记录走过的地区。")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("未检测到已安装的 Apple Watch App，手机端仅显示已同步区块。")
                             .foregroundStyle(.secondary)
                     }
                 }

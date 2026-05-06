@@ -24,12 +24,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A00000012FB0000000000010 /* world-fog-watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "world-fog-watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7424A6BE2FA4AB11002DE041 /* world-fog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "world-fog.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7424A6CD2FA4AB13002DE041 /* world-fogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "world-fogTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7424A6D72FA4AB13002DE041 /* world-fogUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "world-fogUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		A00000012FB0000000000011 /* world-fog-watch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "world-fog-watch";
+			sourceTree = "<group>";
+		};
 		7424A6C02FA4AB11002DE041 /* world-fog */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "world-fog";
@@ -48,6 +54,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		A00000012FB0000000000013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7424A6BB2FA4AB11002DE041 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -76,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				7424A6C02FA4AB11002DE041 /* world-fog */,
+				A00000012FB0000000000011 /* world-fog-watch */,
 				7424A6D02FA4AB13002DE041 /* world-fogTests */,
 				7424A6DA2FA4AB13002DE041 /* world-fogUITests */,
 				7424A6BF2FA4AB11002DE041 /* Products */,
@@ -86,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				7424A6BE2FA4AB11002DE041 /* world-fog.app */,
+				A00000012FB0000000000010 /* world-fog-watch.app */,
 				7424A6CD2FA4AB13002DE041 /* world-fogTests.xctest */,
 				7424A6D72FA4AB13002DE041 /* world-fogUITests.xctest */,
 			);
@@ -95,6 +110,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		A00000012FB0000000000015 /* world-fog-watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000012FB0000000000016 /* Build configuration list for PBXNativeTarget "world-fog-watch" */;
+			buildPhases = (
+				A00000012FB0000000000012 /* Sources */,
+				A00000012FB0000000000013 /* Frameworks */,
+				A00000012FB0000000000014 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A00000012FB0000000000011 /* world-fog-watch */,
+			);
+			name = "world-fog-watch";
+			packageProductDependencies = (
+			);
+			productName = "world-fog-watch";
+			productReference = A00000012FB0000000000010 /* world-fog-watch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		7424A6BD2FA4AB11002DE041 /* world-fog */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7424A6E12FA4AB13002DE041 /* Build configuration list for PBXNativeTarget "world-fog" */;
@@ -173,6 +210,9 @@
 				LastSwiftUpdateCheck = 2630;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
+					A00000012FB0000000000015 = {
+						CreatedOnToolsVersion = 26.3;
+					};
 					7424A6BD2FA4AB11002DE041 = {
 						CreatedOnToolsVersion = 26.3;
 					};
@@ -201,6 +241,7 @@
 			projectRoot = "";
 			targets = (
 				7424A6BD2FA4AB11002DE041 /* world-fog */,
+				A00000012FB0000000000015 /* world-fog-watch */,
 				7424A6CC2FA4AB13002DE041 /* world-fogTests */,
 				7424A6D62FA4AB13002DE041 /* world-fogUITests */,
 			);
@@ -208,6 +249,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		A00000012FB0000000000014 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7424A6BC2FA4AB11002DE041 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -232,6 +280,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		A00000012FB0000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7424A6BA2FA4AB11002DE041 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -269,6 +324,62 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		A00000012FB0000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AGNCHWS5B5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "世界迷雾需要使用 Apple Watch 的位置来点亮走过的地图区块。";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "deutdrsium.world-fog.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		A00000012FB0000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AGNCHWS5B5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "世界迷雾需要使用 Apple Watch 的位置来点亮走过的地图区块。";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "deutdrsium.world-fog.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
 		7424A6DF2FA4AB13002DE041 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -582,6 +693,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		A00000012FB0000000000016 /* Build configuration list for PBXNativeTarget "world-fog-watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000012FB0000000000017 /* Debug */,
+				A00000012FB0000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		7424A6B92FA4AB11002DE041 /* Build configuration list for PBXProject "world-fog" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

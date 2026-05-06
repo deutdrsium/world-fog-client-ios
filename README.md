@@ -39,6 +39,14 @@ world-fog-client-ios/
 │   │   ├── AuthView.swift          # 登录界面 + 注册 Sheet
 │   │   └── HomeView.swift          # 登录后主页
 │   └── Assets.xcassets/
+├── world-fog-watch/
+│   ├── world_fog_watchApp.swift    # Apple Watch App 入口
+│   ├── Tracking/
+│   │   └── WatchFogTracker.swift   # Watch 端定位和区块上报
+│   ├── Models/
+│   │   └── WatchFogCell.swift      # Watch 端 100m 网格计算
+│   └── Views/
+│       └── WatchContentView.swift  # Watch 端记录状态界面
 ├── world-fogTests/
 ├── world-fogUITests/
 ├── world-fog.xcodeproj/
@@ -106,10 +114,17 @@ POST /api/v1/auth/register/finish
 
 ### `FogTracker`
 
-- 使用 CoreLocation 在 App 前台记录 GPS 位置
-- 将位置映射到 Web Mercator 100m x 100m 网格
+- iPhone 端不再主动启动 GPS
+- 通过 WatchConnectivity 接收 Apple Watch 上报的 100m 点亮区块
 - 当前版本仅本地保存点亮区块，并在地图上用半透明颜色显示
 - 点亮颜色可在「设置」页面切换，默认淡红色
+
+### `WatchFogTracker`
+
+- Apple Watch 端使用 CoreLocation 记录前台位置
+- 将位置映射到 Web Mercator 100m x 100m 网格
+- 通过 WatchConnectivity 优先实时发送到 iPhone；不可达时使用 `transferUserInfo` 排队传输
+- Watch 端界面提供开始/暂停记录和已发送区块数量
 
 ### `PasskeyManager`
 
@@ -159,6 +174,7 @@ AGNCHWS5B5.deutdrsium.world-fog
 | 场景 | 要求 |
 |------|------|
 | 真机调试 | 设备已登录 iCloud，已设置锁屏密码 |
+| Apple Watch 调试 | Watch 已与 iPhone 配对；若用命令行安装，需要先在 Xcode 中完成开发配对 |
 | 模拟器调试 | macOS 14+，Xcode 15+，模拟器已登录 iCloud 并设置 PIN |
 | 网络 | 可访问 `https://api.xuefz.cn`（或修改 `APIClient.baseURL` 指向本地 `http://localhost:8443`）|
 
