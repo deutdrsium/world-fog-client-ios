@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct world_fogApp: App {
     @State private var authViewModel = AuthViewModel()
+    @State private var fogTracker = FogTracker()
 
     var body: some Scene {
         WindowGroup {
@@ -14,6 +15,7 @@ struct world_fogApp: App {
                 }
             }
             .environment(authViewModel)
+            .environment(fogTracker)
             .task { await authViewModel.restoreSession() }
         }
     }

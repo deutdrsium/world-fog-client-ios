@@ -28,11 +28,13 @@ world-fog-client-ios/
 │   ├── world_fog.entitlements      # Associated Domains（Passkey 域名绑定）
 │   ├── Models/
 │   │   └── AuthModels.swift        # API 请求/响应数据模型
+│   │   └── FogModels.swift         # 迷雾区块和显示设置模型
 │   ├── Network/
 │   │   └── APIClient.swift         # URLSession 网络层（async/await）
 │   ├── Auth/
 │   │   ├── PasskeyManager.swift    # ASAuthorizationController 封装
 │   │   └── AuthViewModel.swift     # 认证状态机（@Observable）
+│   │   └── FogTracker.swift        # 本地 GPS 记录和 100m 网格点亮状态
 │   ├── Views/
 │   │   ├── AuthView.swift          # 登录界面 + 注册 Sheet
 │   │   └── HomeView.swift          # 登录后主页
@@ -101,6 +103,13 @@ POST /api/v1/auth/register/finish
 ---
 
 ## 主要模块说明
+
+### `FogTracker`
+
+- 使用 CoreLocation 在 App 前台记录 GPS 位置
+- 将位置映射到 Web Mercator 100m x 100m 网格
+- 当前版本仅本地保存点亮区块，并在地图上用半透明颜色显示
+- 点亮颜色可在「设置」页面切换，默认淡红色
 
 ### `PasskeyManager`
 
